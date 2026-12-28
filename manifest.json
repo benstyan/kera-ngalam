@@ -1,0 +1,11 @@
+{
+  "name": "Malang 3D Explorer",
+  "short_name": "Malang 3D",
+  "description": "Eksplorasi santai Kota Malang 3D skala 1:1 berbasis Three.js dan OpenStreetMap.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a261f",
+  "theme_color": "#1f4d3a",
+  "lang": "id"
+}

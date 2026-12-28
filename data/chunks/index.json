@@ -1,0 +1,7 @@
+{
+  "origin": { "lat": -7.977151, "lon": 112.634001, "elev": 444 },
+  "chunkSize": 300,
+  "bbox": [-8.052, 112.568, -7.910, 112.695],
+  "note": "Jalankan scripts/build_malang_map.py untuk mengisi chunk OSM & DEM penuh Kota Malang.",
+  "chunks": []
+}

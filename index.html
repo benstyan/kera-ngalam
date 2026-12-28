@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f4d3a" />
+  <title>Malang 3D Explorer — OSM 1:1</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div id="motion-blur-overlay" class="motion-blur"></div>
+  <div id="compat-banner" class="compat-banner hidden"></div>
+
+  <!-- Layar Awal / Pilih Spawn -->
+  <div id="start-overlay" class="overlay">
+    <div class="card start-card">
+      <div class="badge">EKSPLORASI 1:1 OSM • ZERO-BUILD</div>
+      <h1 id="title-main">Kota Malang 3D Explorer</h1>
+      <p class="subtitle">
+        Jelajahi Kota Malang secara santai — jalan kaki, bersepeda, motor, atau mobil.
+        Skala nyata 1:1 dengan siluet Pegunungan Malang Raya, interior gedung, dan misi santai.
+      </p>
+      <label class="label">Pilih Titik Spawn Awal</label>
+      <div id="spawn-list-start" class="spawn-grid"></div>
+      <div class="row-actions">
+        <button id="btn-start" class="btn btn-primary">Mulai Eksplorasi</button>
+      </div>
+      <p class="hint">
+        Kontrol: <b>WASD</b> gerak • <b>Mouse</b> kamera • <b>Shift</b> cepat •
+        <b>Space</b> lompat/rem • <b>E/F</b> naik/turun &amp; masuk gedung • <b>V</b> TPP↔FPP •
+        <b>R</b> reset ke jalan • <b>B</b> bel sepeda • <b>M</b> Peta • <b>P</b> Photo Mode • <b>Esc</b> Jeda
+      </p>
+    </div>
+  </div>
+
+  <!-- HUD Saat Bermain -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-top-left">
+      <div class="pill" id="hud-location">Alun-Alun Tugu &amp; Balai Kota Malang</div>
+      <div class="pill small" id="hud-coords">7.9772°S, 112.6340°E • 444 mdpl</div>
+      <div class="pill small" id="hud-asset-mode">Aset: Prosedural (Fallback Anti-Error)</div>
+    </div>
+
+    <div class="hud-top-right">
+      <div class="pill small" id="hud-fps">60 FPS</div>
+      <div class="pill small" id="hud-chunk">Chunk: 0 aktif</div>
+      <div class="pill small" id="hud-stamp">Stamp: 0/5</div>
+      <button id="btn-open-map" class="hud-btn" title="Peta & Fast Travel (M)">Peta (M)</button>
+      <button id="btn-photo" class="hud-btn" title="Photo Mode (P)">Foto (P)</button>
+      <button id="btn-pause" class="hud-btn" title="Pengaturan (Esc)">Jeda (Esc)</button>
+    </div>
+
+    <div id="reticle" class="reticle hidden"></div>
+    <div id="vehicle-prompt" class="prompt hidden">Tekan <b>E</b> / <b>F</b> untuk naik</div>
+    <div id="door-prompt" class="prompt prompt-door hidden">Tekan <b>E</b> / <b>F</b> untuk masuk</div>
+    <div id="border-warning" class="compat-banner border-warn hidden">
+      Anda mendekati batas Kota Malang — silakan putar balik.
+    </div>
+
+    <div class="hud-bottom-left">
+      <div class="mode-bar">
+        <button class="mode-btn active" data-mode="walk" title="1">1 Jalan</button>
+        <button class="mode-btn" data-mode="bike" title="2">2 Sepeda</button>
+        <button class="mode-btn" data-mode="motor" title="3">3 Motor</button>
+        <button class="mode-btn" data-mode="car" title="4">4 Mobil</button>
+      </div>
+      <div class="speed-readout">
+        <span id="hud-speed">0</span> km/j • <span id="hud-cam">TPP</span> (V) • <span id="hud-time-badge">10:00</span>
+      </div>
+    </div>
+
+    <div class="hud-bottom-right">
+      <button id="btn-cam" class="hud-btn">Kamera: TPP (V)</button>
+      <button id="btn-audio" class="hud-btn">Suara: Nyala</button>
+    </div>
+  </div>
+
+  <canvas id="minimap" width="148" height="148" class="hidden"></canvas>
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="onboarding-tip" class="onboarding-tip hidden">
+    <span id="onboarding-text"></span>
+    <button id="btn-dismiss-tip">OK</button>
+  </div>
+
+  <!-- Photo Mode Bar (P) -->
+  <div id="photo-bar" class="photo-bar hidden">
+    <strong id="photo-title">Photo Mode (P)</strong>
+    <label>FOV <input type="range" id="photo-fov" min="32" max="90" value="65" /></label>
+    <label>Blur/DoF <input type="range" id="photo-blur" min="0" max="6" step="0.5" value="0" /></label>
+    <select id="photo-filter" class="hud-btn">
+      <option value="">Normal</option>
+      <option value="filter-heritage">Heritage</option>
+      <option value="filter-warm">Warm</option>
+      <option value="filter-cool">Cool</option>
+      <option value="filter-mono">Monochrome</option>
+    </select>
+    <button id="btn-photo-save" class="btn btn-primary">Simpan PNG</button>
+    <button id="btn-photo-exit" class="hud-btn">Keluar (P)</button>
+  </div>
+
+  <!-- Kontrol Sentuh Opsional -->
+  <div id="touch-controls" class="touch-controls hidden">
+    <div id="joystick-pad" class="joystick-pad"><div id="joystick-knob" class="joystick-knob"></div></div>
+    <div class="touch-actions">
+      <button id="touch-act">E</button>
+      <button id="touch-cam">V</button>
+      <button id="touch-bell">B</button>
+    </div>
+  </div>
+
+  <!-- Modal Peta, Landmark & Fast Travel (M) -->
+  <div id="map-overlay" class="overlay hidden">
+    <div class="card">
+      <div class="modal-head">
+        <h2 id="map-title">Peta, Landmark &amp; Fast Travel</h2>
+        <button id="btn-close-map" class="hud-btn">Tutup (M)</button>
+      </div>
+      <p class="subtitle">Pilih lokasi ikonik Kota Malang untuk berpindah cepat atau cek stempel koleksi.</p>
+      <div id="spawn-list-modal" class="spawn-grid"></div>
+      <div class="legend">
+        <span>Utara: Arjuno-Welirang (3.339 m / 3.156 m)</span>
+        <span>Barat Laut: Panderman (2.046 m)</span>
+        <span>Barat: Kawi (2.551 m)</span>
+        <span>Tenggara: Semeru (3.676 m)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Jeda & Pengaturan (Esc) -->
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="card settings-card">
+      <div class="modal-head">
+        <h2 id="pause-title">Menu Jeda &amp; Pengaturan</h2>
+        <button id="btn-resume" class="btn btn-primary">Lanjutkan</button>
+      </div>
+
+      <div class="setting-row">
+        <span>Preset Grafis (<b id="detected-gpu">Mendeteksi GPU…</b>)</span>
+        <div class="preset-group">
+          <button class="preset-btn" data-preset="low">Low</button>
+          <button class="preset-btn" data-preset="medium">Medium</button>
+          <button class="preset-btn" data-preset="high">High</button>
+          <button class="preset-btn" data-preset="ultra">Ultra</button>
+        </div>
+      </div>
+
+      <div class="toggles-grid">
+        <label><input type="checkbox" id="opt-photo" checked /> Photo Texture</label>
+        <label><input type="checkbox" id="opt-normal" checked /> Normal Map</label>
+        <label><input type="checkbox" id="opt-roughness" checked /> Roughness Map</label>
+        <label><input type="checkbox" id="opt-ao" checked /> Ambient Occlusion</label>
+        <label><input type="checkbox" id="opt-shadow" checked /> Soft Shadow</label>
+        <label><input type="checkbox" id="opt-translucency" checked /> Translucency (Kaca/Daun)</label>
+        <label><input type="checkbox" id="opt-bloom" checked /> Bloom</label>
+        <label><input type="checkbox" id="opt-colorgrade" checked /> Color Grade</label>
+        <label><input type="checkbox" id="opt-ssr" checked /> SSR (Aspal Basah)</label>
+        <label><input type="checkbox" id="opt-particles" checked /> Particles (Hujan)</label>
+        <label><input type="checkbox" id="opt-motionblur" checked /> Motion Blur Halus</label>
+        <label><input type="checkbox" id="opt-fps" checked /> Tampilkan FPS</label>
+      </div>
+
+      <div class="slider-row">
+        <label for="opt-pixel-ratio">Pixel Ratio: <b id="val-pixel-ratio">1.5</b>x</label>
+        <input type="range" id="opt-pixel-ratio" min="0.75" max="2" step="0.25" value="1.5" />
+      </div>
+
+      <div class="slider-row">
+        <label for="opt-draw-dist">Jarak Gambar Chunk: <b id="val-draw-dist">450</b> m</label>
+        <input type="range" id="opt-draw-dist" min="250" max="600" step="50" value="450" />
+      </div>
+
+      <div class="setting-row">
+        <span>Waktu Dunia: <b id="val-time">10:00</b></span>
+        <div class="flex-wrap-row">
+          <input type="range" id="opt-time" min="0" max="1439" step="5" value="600" style="width:150px;" />
+          <select id="opt-time-speed" class="hud-btn">
+            <option value="0">Jeda Waktu</option>
+            <option value="1" selected>1x (Normal)</option>
+            <option value="12">12x (Cepat)</option>
+            <option value="60">60x (Timelapse)</option>
+          </select>
+          <select id="opt-weather" class="hud-btn">
+            <option value="clear" selected>Cerah</option>
+            <option value="cloudy">Mendung</option>
+            <option value="rain">Gerimis / Hujan</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span>Audio Atmosfer &amp; Musik</span>
+        <div class="flex-wrap-row">
+          <label>SFX <input type="range" id="vol-sfx" min="0" max="1" step="0.05" value="0.7" style="width:70px;" /></label>
+          <label>Amb <input type="range" id="vol-amb" min="0" max="1" step="0.05" value="0.5" style="width:70px;" /></label>
+          <label>Musik <input type="range" id="vol-music" min="0" max="1" step="0.05" value="0.35" style="width:70px;" /></label>
+          <button id="btn-toggle-music" class="hud-btn">Musik: Nyala</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span>Kustomisasi Karakter &amp; Kendaraan</span>
+        <div class="flex-wrap-row">
+          <select id="opt-outfit" class="hud-btn">
+            <option value="casual">Kaus Santai</option>
+            <option value="jacket">Jaket</option>
+            <option value="shirt">Kemeja</option>
+          </select>
+          <input type="color" id="opt-char-color" value="#2563eb" title="Warna Pakaian" />
+          <select id="opt-veh-var" class="hud-btn">
+            <option value="ontel">Sepeda Ontel / Matic / City</option>
+            <option value="gunung">Sepeda Gunung / Bebek / Hatch</option>
+            <option value="klasik">Sepeda Vintage / Klasik / MPV</option>
+          </select>
+          <input type="color" id="opt-veh-color" value="#0ea5e9" title="Warna Cat Kendaraan" />
+        </div>
+      </div>
+
+      <div class="toggles-grid">
+        <label><input type="checkbox" id="opt-minimap" checked /> Minimap &amp; GPS</label>
+        <label><input type="checkbox" id="opt-beacon" checked /> Floating Beacon</label>
+        <label><input type="checkbox" id="opt-touch" /> Kontrol Sentuh</label>
+        <label><input type="checkbox" id="opt-tip" checked /> Tooltip Panduan</label>
+      </div>
+
+      <div class="setting-row">
+        <span>Bahasa &amp; Progres</span>
+        <div class="flex-wrap-row">
+          <select id="opt-lang" class="hud-btn">
+            <option value="id" selected>Bahasa Indonesia</option>
+            <option value="en">English</option>
+          </select>
+          <button id="btn-export-save" class="hud-btn">Export JSON</button>
+          <label class="hud-btn" style="cursor:pointer;">
+            Import JSON <input type="file" id="input-import-save" accept="application/json" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="network-note">
+        Status Jaringan: <b>Single-Player</b> (antarmuka <code>src/network/</code> siap untuk WebSocket/WebRTC).
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="code.js"></script>
+</body>
+</html>
