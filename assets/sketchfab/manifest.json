@@ -1,14 +1,88 @@
 {
   "models": [
-    { "id": "hotel_tugu", "file": "hotel-tugu-malang.glb", "kind": "landmark", "targetHeight": 14.0, "rotY": 0 },
-    { "id": "warung", "file": "warung.glb", "kind": "building", "targetHeight": 3.8, "rotY": 0 },
-    { "id": "rumah", "file": "rumah-kecil.glb", "kind": "building", "targetHeight": 5.5, "rotY": 0 },
-    { "id": "kayutangan", "file": "kayutangan-malang.glb", "kind": "landmark", "targetHeight": 10.0, "rotY": 0 },
-    { "id": "avanza", "file": "avanza.glb", "kind": "vehicle", "targetLength": 4.3, "rotY": 0 },
-    { "id": "innova", "file": "innova.glb", "kind": "vehicle", "targetLength": 4.6, "rotY": 0 },
-    { "id": "angkot", "file": "angkot.glb", "kind": "vehicle", "targetLength": 3.9, "rotY": 0 },
-    { "id": "honda_beat", "file": "honda-beat.glb", "kind": "vehicle", "targetLength": 1.88, "rotY": 0 },
-    { "id": "old_bike", "file": "old-bicycle.glb", "kind": "vehicle", "targetLength": 1.78, "rotY": 0 },
-    { "id": "vintage_bike", "file": "vintage-bicycle.glb", "kind": "vehicle", "targetLength": 1.78, "rotY": 0 }
+    {
+      "id": "hotel_tugu",
+      "file": "hotel-tugu-malang.glb",
+      "kind": "landmark",
+      "targetHeight": 14.0,
+      "rotY": 1.5708,
+      "pos": [
+        -46,
+        6
+      ]
+    },
+    {
+      "id": "warung",
+      "file": "warung.glb",
+      "kind": "building",
+      "targetHeight": 3.8,
+      "rotY": 0,
+      "pos": [
+        34,
+        28
+      ]
+    },
+    {
+      "id": "rumah",
+      "file": "rumah-kecil.glb",
+      "kind": "building",
+      "targetHeight": 5.5,
+      "rotY": 0,
+      "pos": [
+        44,
+        -22
+      ]
+    },
+    {
+      "id": "kayutangan",
+      "file": "kayutangan-malang.glb",
+      "kind": "landmark",
+      "targetHeight": 10.0,
+      "rotY": 0,
+      "lat": -7.98262,
+      "lon": 112.6305
+    },
+    {
+      "id": "avanza",
+      "file": "avanza.glb",
+      "kind": "vehicle",
+      "targetLength": 4.3,
+      "rotY": 0
+    },
+    {
+      "id": "innova",
+      "file": "innova.glb",
+      "kind": "vehicle",
+      "targetLength": 4.6,
+      "rotY": 0
+    },
+    {
+      "id": "angkot",
+      "file": "angkot.glb",
+      "kind": "vehicle",
+      "targetLength": 3.9,
+      "rotY": 0
+    },
+    {
+      "id": "honda_beat",
+      "file": "honda-beat.glb",
+      "kind": "vehicle",
+      "targetLength": 1.88,
+      "rotY": 0
+    },
+    {
+      "id": "old_bike",
+      "file": "old-bicycle.glb",
+      "kind": "vehicle",
+      "targetLength": 1.78,
+      "rotY": 0
+    },
+    {
+      "id": "vintage_bike",
+      "file": "vintage-bicycle.glb",
+      "kind": "vehicle",
+      "targetLength": 1.78,
+      "rotY": 0
+    }
   ]
 }

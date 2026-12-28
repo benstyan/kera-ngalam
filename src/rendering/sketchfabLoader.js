@@ -30,10 +30,11 @@ export async function loadSketchfabCatalog(basePath = './assets/sketchfab/') {
     const manifest = await res.json();
     await Promise.all((manifest.models || []).map(async (spec) => {
       try {
-        const probe = await fetch(`${basePath}${spec.file}`, { method: 'HEAD' });
+        const modelUrl = spec.url || `${basePath}${spec.file}`;
+        const probe = await fetch(modelUrl, { method: 'HEAD' });
         if (!probe.ok) return;
-        const gltf = await loader.loadAsync(`${basePath}${spec.file}`);
-        loaded.set(spec.id, normalizeModel(gltf.scene, spec));
+        const gltf = await loader.loadAsync(modelUrl);
+        loaded.set(spec.id, { model: normalizeModel(gltf.scene, spec), spec });
       } catch (_) {}
     }));
   } catch (_) {}
