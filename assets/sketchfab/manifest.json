@@ -84,5 +84,13 @@
       "targetLength": 1.78,
       "rotY": 0
     }
+	{
+      "id": "charlie_morningstar",
+      "file": "charlie-morningstar.glb",
+      "kind": "landmark",
+      "targetHeight": 1.85,
+      "rotY": 0,
+      "pos": [2, 14]
+    }
   ]
 }
