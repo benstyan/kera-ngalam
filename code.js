@@ -1032,6 +1032,37 @@ async function tryLoadOptionalAssets() {
   const catalog = await loadSketchfabCatalog('./assets/sketchfab/');
   if (catalog.size > 0) {
     modeLabel.textContent = `Aset: ${catalog.size} Model GLB Lokal Aktif`;
+
+    // Tempatkan Hotel Tugu Malang di sisi barat Alun-Alun Tugu (Jl. Tugu)
+    const hotelTugu = catalog.get('hotel_tugu');
+    if (hotelTugu) {
+      const hx = -46, hz = 6;
+      hotelTugu.position.set(hx, getTerrainHeight(hx, hz), hz);
+      hotelTugu.rotation.y += Math.PI / 2;
+      exteriorGroup.add(hotelTugu);
+    }
+
+    // Tempatkan kawasan Kayutangan jika tersedia
+    const kayutangan = catalog.get('kayutangan');
+    if (kayutangan) {
+      const kt = latLonToXZ(-7.98262, 112.63081);
+      kayutangan.position.set(kt.x - 36, getTerrainHeight(kt.x - 36, kt.z), kt.z);
+      exteriorGroup.add(kayutangan);
+    }
+
+    // Tempatkan contoh Warung & Rumah Kecil Indonesia di dekat Alun-Alun Tugu
+    const warung = catalog.get('warung');
+    if (warung) {
+      const wx = 34, wz = 28;
+      warung.position.set(wx, getTerrainHeight(wx, wz), wz);
+      exteriorGroup.add(warung);
+    }
+    const rumah = catalog.get('rumah');
+    if (rumah) {
+      const rx = 44, rz = -22;
+      rumah.position.set(rx, getTerrainHeight(rx, rz), rz);
+      exteriorGroup.add(rumah);
+    }
   }
 }
 
