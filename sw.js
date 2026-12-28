@@ -1,4 +1,4 @@
-const CACHE_NAME = 'malang-3d-v3';
+const CACHE_NAME = 'kera-ngalam-v1';
 const CORE_ASSETS = [
   './',
   './index.html',

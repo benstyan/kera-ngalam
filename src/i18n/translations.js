@@ -1,6 +1,6 @@
 export const I18N = {
   id: {
-    startTitle: 'Kota Malang 3D Explorer',
+    startTitle: 'Kera Ngalam',
     startBtn: 'Mulai Eksplorasi',
     mapTitle: 'Peta, Landmark & Fast Travel',
     pauseTitle: 'Menu Jeda & Pengaturan',
@@ -14,7 +14,7 @@ export const I18N = {
     tooltipInit: 'Tip: Tekan M untuk Peta/Stamp, P untuk Photo Mode, E/F masuk gedung, B bel sepeda, Esc Pengaturan.',
   },
   en: {
-    startTitle: 'Malang City 3D Explorer',
+    startTitle: 'Kera Ngalam',
     startBtn: 'Start Exploring',
     mapTitle: 'Map, Landmarks & Fast Travel',
     pauseTitle: 'Pause Menu & Settings',

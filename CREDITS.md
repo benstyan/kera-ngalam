@@ -1,4 +1,4 @@
-# Kredit & Lisensi Aset — Malang 3D Explorer
+# Kredit & Lisensi Aset — Kera Ngalam
 
 ## Data Peta & Elevasi
 - **OpenStreetMap Contributors** — Lisensi **ODbL** (https://www.openstreetmap.org/copyright)

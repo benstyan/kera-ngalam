@@ -70,7 +70,7 @@ function getTerrainHeight(x, z) {
 // ============================================================
 // 2. STATE GLOBAL & PENYIMPANAN PROGRES
 // ============================================================
-const SAVE_KEY = 'malang3d_save_v3';
+const SAVE_KEY = 'kera_ngalam_save_v1';
 const state = {
   started: false,
   paused: false,
@@ -897,7 +897,7 @@ document.getElementById('btn-photo').addEventListener('click', () => togglePhoto
 document.getElementById('btn-photo-exit').addEventListener('click', () => togglePhotoMode(false));
 document.getElementById('btn-photo-save').addEventListener('click', () => {
   renderer.render(scene, camera);
-  const a = document.createElement('a'); a.download = `malang-3d-${Date.now()}.png`; a.href = renderer.domElement.toDataURL('image/png'); a.click();
+  const a = document.createElement('a'); a.download = `kera-ngalam-${Date.now()}.png`; a.href = renderer.domElement.toDataURL('image/png'); a.click();
 });
 document.getElementById('btn-pause').addEventListener('click', () => { state.paused = true; document.getElementById('pause-overlay').classList.remove('hidden'); });
 document.getElementById('btn-resume').addEventListener('click', () => { state.paused = false; document.getElementById('pause-overlay').classList.add('hidden'); });
@@ -939,7 +939,7 @@ document.getElementById('photo-filter').addEventListener('change', (e) => {
 document.getElementById('btn-export-save').addEventListener('click', () => {
   saveProgress();
   const blob = new Blob([localStorage.getItem(SAVE_KEY) || '{}'], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'malang-3d-save.json'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'kera-ngalam-save.json'; a.click();
 });
 document.getElementById('input-import-save').addEventListener('change', (e) => {
   const f = e.target.files?.[0]; if (!f) return;

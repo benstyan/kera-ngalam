@@ -1,7 +1,7 @@
 {
-  "name": "Malang 3D Explorer",
-  "short_name": "Malang 3D",
-  "description": "Eksplorasi santai Kota Malang 3D skala 1:1 berbasis Three.js dan OpenStreetMap.",
+  "name": "Kera Ngalam",
+  "short_name": "Kera Ngalam",
+  "description": "Eksplorasi santai Kota Kera Ngalam skala 1:1 berbasis Three.js dan OpenStreetMap.",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "any",

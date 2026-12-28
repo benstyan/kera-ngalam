@@ -1,4 +1,4 @@
-# Malang 3D Explorer (Tahap 1–4 Lengkap)
+# Kera Ngalam (Tahap 1–4 Lengkap)
 
 Game web 3D eksplorasi santai **Kota Malang** skala **1:1** berbasis **Three.js** dan data nyata **OpenStreetMap (OSM)** — tanpa fitur balapan.
 
